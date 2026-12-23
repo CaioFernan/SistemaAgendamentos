@@ -1,0 +1,19 @@
+@model List<Agendamento>
+
+    
+
+<table>
+    <tr><th>Cliente</th></tr>
+    <tr><th>Serviço</th></tr>
+    <tr><th>Barbeiro</th></tr>
+    <tr><th>Data</th></tr>
+    @foreach(var item in Model)
+    {
+        <tr>
+            <td>@item.ClienteId.</td>
+            <td>@item.ServicoId</td>
+            <td>@item.BarbeiroId</td>
+            <td>@item.DataHora</td>
+        </tr>
+    }
+</table>

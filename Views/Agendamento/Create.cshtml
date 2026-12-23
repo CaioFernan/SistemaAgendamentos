@@ -1,0 +1,21 @@
+@model Agendamento
+
+<form asp-action="Create" method="Post">
+    <select asp-for="ServicoId">
+        @foreach(Servico item in ViewBag.Servicos){
+            <option value="@item.Id">
+                @item.Nome
+            </option>
+        }
+    </select>
+    <select asp-for="BarbeiroId">
+        @foreach(Barbeiro item in ViewBag.Barbeiros)
+            {
+                <option value="@item.Id">
+                    @item.Nome
+                </option>
+            }
+    </select>
+    <input type="datetime-local" asp-for="DataHora">
+    <button type="submit">Enviar</button>
+</form>

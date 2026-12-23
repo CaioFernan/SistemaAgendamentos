@@ -1,0 +1,20 @@
+@model List<Servico>;
+
+    <h1>Nossos Serviços</h1>
+
+    <table>
+        <tr>
+            <th>Nome</th>
+            <th>Preço</th>
+            <th>Duração do Serviço</th>
+        </tr>
+        @foreach(var item in Model)
+        {
+            <tr>
+                <td>@item.Nome</td>
+                <td>@item.Preco.ToString("c")</td>
+                <td>@item.DuracaoMinutos min</td>
+            </tr>
+        }
+    </table>
+

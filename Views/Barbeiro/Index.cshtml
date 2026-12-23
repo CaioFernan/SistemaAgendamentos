@@ -1,0 +1,19 @@
+@model List<Barbeiro>;
+
+    <h1>Nossos Profissionais</h1>
+
+    <table>
+        <tr>
+            <th>Nome</th>
+            
+        </tr>
+        @foreach(var item in Model)
+        {
+            @if(item.Ativo == true){
+                <tr>
+                    <td>@item.Nome</td>
+                </tr>
+            }
+        }
+    </table>
+
