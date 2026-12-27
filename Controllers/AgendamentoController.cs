@@ -20,6 +20,8 @@ namespace SistemaAgendamentos.Controllers
         [HttpGet]
         public IActionResult Index()
         {
+            ViewBag.Servicos = servicos;
+            ViewBag.Barbeiros = barbeiros;
             return View(agendamentos);
         }
         

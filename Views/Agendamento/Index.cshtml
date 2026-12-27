@@ -1,5 +1,8 @@
 @model List<Agendamento>
-
+@{
+    var servicos = (List<Servico>)ViewBag.Servicos;
+    var barbeiros = (List<Barbeiro>)ViewBag.Barbeiros;
+}
     
 
 <table>
@@ -7,12 +10,18 @@
     <tr><th>Serviço</th></tr>
     <tr><th>Barbeiro</th></tr>
     <tr><th>Data</th></tr>
+
+    
     @foreach(var item in Model)
     {
+        
+        var servico = servicos.FirstOrDefault(s => s.Id == item.ServicoId);
+        var barbeiro = barbeiros.FirstOrDefault(s => s.Id == item.BarbeiroId);
+        
         <tr>
-            <td>@item.ClienteId.</td>
-            <td>@item.ServicoId</td>
-            <td>@item.BarbeiroId</td>
+            <td>@item.ClienteId</td>
+            <td>@servico?.Nome</td>
+            <td>@barbeiro?.Nome</td>
             <td>@item.DataHora</td>
         </tr>
     }
