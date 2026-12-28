@@ -12,7 +12,8 @@ namespace SistemaAgendamentos.Controllers
                 new Servico{Id = 1, Nome = "Corte"},
                 new Servico{Id = 2, Nome = "Barba"}
             };
-            private static List<Barbeiro> barbeiros = new List<Barbeiro>(){
+            private static List<Barbeiro> barbeiros = new List<Barbeiro>()
+            {
                 new Barbeiro {Id = 1, Nome = "João", Ativo = true},
                 new Barbeiro {Id = 2, Nome = "Lucas" , Ativo = true}
             };
@@ -20,14 +21,23 @@ namespace SistemaAgendamentos.Controllers
         [HttpGet]
         public IActionResult Index()
         {
+            ViewBag.Clientes = ClienteController.Clientes;
             ViewBag.Servicos = servicos;
             ViewBag.Barbeiros = barbeiros;
             return View(agendamentos);
         }
         
         [HttpPost]
-        public IActionResult Create(Agendamento agendamento)
+        public IActionResult Create(Agendamento agendamento, string ClienteNome, string ClienteCpf, string ClienteTelefone)
         {
+            var cliente = ClienteController.Clientes.FirstOrDefault(c => c.Cpf == ClienteCpf);
+            if(cliente == null)
+            {
+                cliente = new Cliente{Id = ClienteController.Clientes.Count + 1, Cpf = ClienteCpf, Nome = ClienteNome, Telefone = ClienteTelefone};
+                ClienteController.Clientes.Add(cliente);
+            }
+            agendamento.ClienteId = cliente.Id;
+            
             agendamentos.Add(agendamento);
             return RedirectToAction("Confirmacao");
         }
@@ -37,8 +47,6 @@ namespace SistemaAgendamentos.Controllers
         }
         public IActionResult Create()
         {
-            
-
             ViewBag.Servicos = servicos;
             ViewBag.Barbeiros = barbeiros.Where(b => b.Ativo).ToList();
             return View();

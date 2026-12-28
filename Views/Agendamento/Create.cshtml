@@ -1,6 +1,9 @@
 @model Agendamento
 
 <form asp-action="Create" method="Post">
+    <input type="text" name="ClienteNome"/>
+    <input type="text" name="ClienteCpf"/>
+    <input type="text" name="ClienteTelefone"/>
     <select asp-for="ServicoId">
         @foreach(Servico item in ViewBag.Servicos){
             <option value="@item.Id">
